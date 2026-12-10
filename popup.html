@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>X FF比 & アカウント判定 設定</title>
+  <style>
+    body {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 16px 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      color: #0f172a;
+      background: #f8fafc;
+      box-sizing: border-box;
+    }
+    h1 {
+      font-size: 14px;
+      margin: 0 0 9px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .section {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-bottom: 9px;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 7px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .row:last-child { margin-bottom: 0; }
+    label { cursor: pointer; flex: 1; }
+    select, input[type="number"] {
+      padding: 2px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+    input[type="number"] { width: 64px; text-align: right; }
+    button {
+      width: 100%;
+      padding: 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #dc2626;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #fef2f2; }
+    .status {
+      text-align: center;
+      font-size: 11px;
+      color: #16a34a;
+      min-height: 16px;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚡ X FF比 & アカウント判定</h1>
+
+  <div class="section">
+    <div class="section-title">基本・リング点灯・ホバー設定</div>
+    <div class="row">
+      <label for="enabled">拡張機能を有効にする</label>
+      <input type="checkbox" id="enabled">
+    </div>
+    <div class="row">
+      <label for="followedRing">被フォロー時にアイコン枠を点灯</label>
+      <input type="checkbox" id="followedRing">
+    </div>
+    <div class="row">
+      <label for="showFFBadge">FF比バッジを表示</label>
+      <input type="checkbox" id="showFFBadge">
+    </div>
+    <div class="row">
+      <label for="hoverTooltip">ホバーで詳細カード表示</label>
+      <input type="checkbox" id="hoverTooltip">
+    </div>
+    <div class="row">
+      <label for="hoverRestore">薄表示をホバー時に濃く戻す</label>
+      <input type="checkbox" id="hoverRestore">
+    </div>
+    <div class="row">
+      <label for="position">バッジ位置</label>
+      <select id="position">
+        <option value="above-name">名前の真上（2行表示）</option>
+        <option value="before-name">名前の手前（横並び）</option>
+        <option value="before-handle">@IDの手前（横並び）</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">スタイル判定（発信・RT・引リツ・リプ）</div>
+    <div class="row">
+      <label for="showPercent">スタイルに % を併記</label>
+      <input type="checkbox" id="showPercent">
+    </div>
+    <div class="row">
+      <label for="quoteAsSelf">引用RPを自己ポストに含める</label>
+      <input type="checkbox" id="quoteAsSelf">
+    </div>
+    <div class="row">
+      <label for="includeReplies">リプライを自己ポストに含める</label>
+      <input type="checkbox" id="includeReplies">
+    </div>
+    <div class="row">
+      <label for="showQuoteBadge">「引リツ中心」を表示</label>
+      <input type="checkbox" id="showQuoteBadge">
+    </div>
+    <div class="row">
+      <label for="quoteHighPct">引リツ中心の判定（%以上）</label>
+      <input type="number" id="quoteHighPct" min="10" max="95" step="5">
+    </div>
+    <div class="row">
+      <label for="showReplyBadge">「リプ中心」を表示</label>
+      <input type="checkbox" id="showReplyBadge">
+    </div>
+    <div class="row">
+      <label for="replyHighPct">リプ中心の判定（%以上）</label>
+      <input type="number" id="replyHighPct" min="10" max="95" step="5">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">アカウント属性・補助バッジ</div>
+    <div class="row">
+      <label for="showOnewayBadge">フォロー整理用「片思い」ラベル表示</label>
+      <input type="checkbox" id="showOnewayBadge">
+    </div>
+    <div class="row">
+      <label for="showMassFollow">「大量フォロー」を表示</label>
+      <input type="checkbox" id="showMassFollow">
+    </div>
+    <div class="row">
+      <label for="massFollowThreshold">大量フォロー判定（フォロー数以上）</label>
+      <input type="number" id="massFollowThreshold" min="100" max="100000" step="100">
+    </div>
+    <div class="row">
+      <label for="showNewAccount">新規作成垢に 🆕 を表示</label>
+      <input type="checkbox" id="showNewAccount">
+    </div>
+    <div class="row">
+      <label for="newAccountDays">🆕 判定日数（日以内）</label>
+      <input type="number" id="newAccountDays" min="7" max="365" step="1">
+    </div>
+    <div class="row">
+      <label for="showVeteranAccount">長期運用垢に「古参」を表示</label>
+      <input type="checkbox" id="showVeteranAccount">
+    </div>
+    <div class="row">
+      <label for="veteranYears">古参 判定年数（年以上）</label>
+      <input type="number" id="veteranYears" min="1" max="20" step="1">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">ノイズ軽減（薄表示フィルタ）</div>
+    <div class="row">
+      <label for="dimLowFF">低FF比アカウントを薄表示</label>
+      <input type="checkbox" id="dimLowFF">
+    </div>
+    <div class="row">
+      <label for="dimFFThreshold">薄表示にするFF比（未満）</label>
+      <input type="number" id="dimFFThreshold" min="0.05" max="1.5" step="0.05">
+    </div>
+    <div class="row">
+      <label for="dimRtSpam">RT中心 かつ FF比0.6未満も薄く</label>
+      <input type="checkbox" id="dimRtSpam">
+    </div>
+  </div>
+
+  <button id="clearCacheBtn">🗑️ 蓄積データをリセット</button>
+  <div class="status" id="statusMsg"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
