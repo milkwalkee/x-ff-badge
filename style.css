@@ -1,0 +1,133 @@
+.x-ff-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  margin-right: 6px;
+  vertical-align: middle;
+  flex-wrap: wrap;
+}
+
+.x-ff-container--above {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+  flex: 0 0 auto;
+  margin-right: 0;
+  margin-bottom: 3px;
+  box-sizing: border-box;
+}
+
+.x-ff-stacked-host {
+  flex-wrap: wrap !important;
+}
+
+.x-ff-stacked-host > .x-ff-container--above {
+  flex: 0 0 100%;
+}
+
+.x-ff-badge,
+.x-self-badge,
+.x-rel-badge,
+.x-new-badge,
+.x-mass-follow-badge,
+.x-veteran-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 1px 6px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  cursor: default;
+  user-select: none;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.x-self-badge--tentative {
+  background-color: rgba(100, 116, 139, 0.55);
+  border: 1px dashed rgba(255, 255, 255, 0.55);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.x-rel-oneway {
+  background-color: hsl(24, 82%, 42%);
+}
+
+.x-new-badge {
+  background-color: hsl(38, 88%, 40%);
+  padding: 1px 5px;
+}
+
+.x-mass-follow-badge {
+  background-color: hsl(350, 68%, 38%);
+}
+
+.x-veteran-badge {
+  background-color: hsl(44, 54%, 34%);
+  box-shadow: inset 0 0 0 1px rgba(253, 224, 71, 0.45), 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.x-ff-avatar-ring {
+  isolation: isolate;
+}
+
+.x-ff-avatar-ring::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  box-shadow:
+    inset 0 0 0 2.5px #06b6d4,
+    inset 0 0 6px rgba(6, 182, 212, 0.55) !important;
+  pointer-events: none !important;
+  z-index: 3 !important;
+  box-sizing: border-box !important;
+}
+
+.x-ff-avatar-ring--sm::after {
+  box-shadow:
+    inset 0 0 0 2px #06b6d4,
+    inset 0 0 4px rgba(6, 182, 212, 0.5) !important;
+}
+
+.x-ff-avatar-ring--lg::after {
+  box-shadow:
+    inset 0 0 0 3.5px #06b6d4,
+    inset 0 0 9px rgba(6, 182, 212, 0.6) !important;
+}
+
+.x-ff-dimmed {
+  opacity: 0.28 !important;
+  transition: opacity 0.16s ease-in-out;
+}
+
+html.xff-hover-restore-on .x-ff-dimmed:hover {
+  opacity: 1 !important;
+}
+
+.x-ff-tooltip {
+  position: fixed;
+  z-index: 2147483647;
+  pointer-events: none;
+  background: rgba(15, 23, 42, 0.96);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.55;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  max-width: 320px;
+  white-space: pre-line;
+  display: none;
+}
